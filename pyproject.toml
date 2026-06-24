@@ -1,0 +1,44 @@
+[build-system]
+# Require setuptools to build the package
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aenmf"
+version = "0.1.0"
+authors = [
+  { name="Romain Loustalet Palengat" },
+  { name="Nicolas Bouché" },
+  { name="Johan Richard" }
+]
+description = "AutoEncoder Non-Negative Matrix Factorization for IFU sky subtraction."
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+
+# Core dependencies required for the NMF algorithm to run
+dependencies = [
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+    "scikit-learn>=1.0.0",
+    "h5py>=3.0.0",
+]
+
+[project.optional-dependencies]
+# Optional dependency to enable the Deep Learning (CNN) inference
+cnn = ["tensorflow>=2.8.0"]
+# Optional dependencies for astronomical data handling and visualization
+astro = ["astropy>=5.0", "mpdaf", "matplotlib"]
+# Install everything
+all = ["tensorflow>=2.8.0", "astropy>=5.0", "mpdaf", "matplotlib"]
+
+[tool.setuptools.packages.find]
+# Tells setuptools to look for the package inside the 'src' directory
+where = ["src"]
+include = ["aenmf"]
